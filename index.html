@@ -1,0 +1,125 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Course Registration</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: linear-gradient(to right, #667eea, #764ba2);
+      color: white;
+    }header {
+  text-align: center;
+  padding: 20px;
+  font-size: 30px;
+  font-weight: bold;
+}
+
+.courses {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+.card {
+  background: white;
+  color: black;
+  padding: 20px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
+
+button {
+  padding: 10px 20px;
+  border: none;
+  background: #667eea;
+  color: white;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #764ba2;
+}
+
+.popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.7);
+  display: none;
+  justify-content: center;
+  align-items: center;
+}
+
+.form-box {
+  background: white;
+  color: black;
+  padding: 20px;
+  border-radius: 15px;
+  width: 300px;
+  text-align: center;
+}
+
+input {
+  width: 90%;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+  </style>
+</head>
+<body><header>Course Registration Portal</header><div class="courses">
+  <div class="card">
+    <h3>Web Development</h3>
+    <p>HTML, CSS, JavaScript</p>
+    <button onclick="openForm('Web Development')">Register</button>
+  </div>  <div class="card">
+    <h3>Java Programming</h3>
+    <p>Core + Advanced Java</p>
+    <button onclick="openForm('Java Programming')">Register</button>
+  </div>  <div class="card">
+    <h3>Data Science</h3>
+    <p>Python, ML Basics</p>
+    <button onclick="openForm('Data Science')">Register</button>
+  </div>  <div class="card">
+    <h3>Flutter App Dev</h3>
+    <p>Build Mobile Apps</p>
+    <button onclick="openForm('Flutter App Dev')">Register</button>
+  </div>
+</div><div class="popup" id="popup">
+  <div class="form-box">
+    <h3 id="courseName"></h3>
+    <input type="text" placeholder="Your Name" required>
+    <input type="tel" placeholder="Phone Number" required>
+    <br>
+    <button onclick="submitForm()">Submit</button>
+    <button onclick="closeForm()">Close</button>
+  </div>
+</div><script>
+  function openForm(course) {
+    document.getElementById('popup').style.display = 'flex';
+    document.getElementById('courseName').innerText = course;
+  }
+
+  function closeForm() {
+    document.getElementById('popup').style.display = 'none';
+  }
+
+  function submitForm() {
+    alert('Registered Successfully!');
+    closeForm();
+  }
+</script></body>
+</html>
